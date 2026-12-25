@@ -62,7 +62,7 @@ export function CostEstimator() {
         </div>
         {costs.possibleRefund > 0 && (
           <p className="border-l-2 border-rose pl-4 text-small leading-[1.6]">
-            If you become tax resident within two years, you can ask for the difference back. On these numbers it would be about {formatPrice(costs.possibleRefund)}.
+            If you become tax resident within two years, the flat rate may not apply to you. Ask a tax adviser how to claim it. On these numbers the difference is about {formatPrice(costs.possibleRefund)}.
           </p>
         )}
       </div>

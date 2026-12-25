@@ -7,7 +7,7 @@ export const nonResidentTax: Article = {
   minutes: 3,
   date: "2026-11-06",
   dateLabel: "6 November 2026",
-  excerpt: "Who pays the flat rate, who can claim money back and why expensive homes are not affected.",
+  excerpt: "Who pays the flat rate, who is exempt and why expensive homes are not affected.",
   photo: { image: "key-and-contract", alt: "Signed contract, brass key and pen on a marble table with coffee and a custard tart" },
   author: "rui-monteiro",
   related: { label: "Open the purchase cost estimator", to: "/buying-guide#estimator" },

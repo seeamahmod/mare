@@ -36,9 +36,9 @@ export const chapters: GuideChapter[] = [
     when: "Before the deed",
     paragraphs: [
       "IMT is paid before you sign, on the higher of the price and the tax value of the home. For residents it rises in steps. Since May 2026, a buyer who is not tax resident in Portugal pays a flat 7.5% on a home, with no reductions.",
-      "There are exceptions. If you become tax resident within two years, or let the home long term under the conditions in the law, you can ask for the difference back within six months. Stamp duty of 0.8% is added for every buyer, and a mortgage carries its own stamp duty of 0.6%.",
+      "There are exceptions. If you become tax resident within two years, or let the home long term under the conditions in the law, the flat rate may not apply. Ask your lawyer how to claim the exception and by when. Stamp duty of 0.8% is added for every buyer, and a mortgage carries its own stamp duty of 0.6%.",
     ],
-    checklist: ["Decide with your lawyer if you count as resident", "Pay IMT and stamp duty, keep both receipts", "Note the refund deadline if you plan to move"],
+    checklist: ["Decide with your lawyer if you count as resident", "Pay IMT and stamp duty, keep both receipts", "Ask about the exception and its deadline if you plan to move"],
   },
   {
     id: "escritura",

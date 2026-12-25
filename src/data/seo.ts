@@ -58,7 +58,7 @@ const homeTitles: Record<string, string> = {
 const articleMeta: Record<string, [title: string, description: string]> = {
   "lisbon-property-prices-2027": ["Lisbon property prices in 2027 by district", "Alfama, Estrela and Príncipe Real compared by price per m² and days on the market, with five tips for buying in Lisbon in 2027. Illustrative figures."],
   "restoring-a-pre-1950-townhouse": ["Restoring a Lisbon townhouse with azulejos", "How to renovate a pre-1950 townhouse and keep its tiles: licences for façade azulejos, repair methods, illustrative costs per m² and who to hire."],
-  "transfer-tax-for-non-residents": ["Portugal IMT for non-residents: the 7.5% rate", "Who pays the flat 7.5% IMT on homes in Portugal since May 2026, the three exceptions, how the refund works and an example at €450,000."],
+  "transfer-tax-for-non-residents": ["Portugal IMT for non-residents: the 7.5% rate", "Who pays the flat 7.5% IMT on homes in Portugal since May 2026, the three exceptions, and a worked example at €450,000."],
   "what-the-cpcv-commits-you-to": ["CPCV in Portugal: what you really sign", "What the Portuguese promissory contract commits you to, how the deposit works and five clauses to read twice before you send any money."],
   "how-to-view-a-home-by-video": ["Video viewing of a home: a twelve-point route", "How to view a property by live video and trust what you see: a twelve-point route from the street to the fuse box, plus what video cannot show."],
   "cascais-or-comporta": ["Cascais or Comporta: where to buy a home", "Cascais or Comporta? A practical comparison of trains, schools, shops, building rules and beaches for anyone choosing between town and dunes."],
