@@ -65,55 +65,60 @@ const articleMeta: Record<string, [title: string, description: string]> = {
 };
 
 /** One entry per real URL. The build pre-renders each one and lists it in the sitemap. */
-export const pages: PageMeta[] = [
-  { path: "/", title: "Luxury homes for sale in Lisbon and Cascais | Maré", description: "Townhouses in Alfama, villas in Cascais and dune houses in Comporta. Maré is a concept for a family real estate agency on the Lisbon coast." },
+const topics: PageMeta[] = [
+  { path: "/", title: "Luxury homes for sale in Lisbon and Cascais", description: "Townhouses in Alfama, villas in Cascais and dune houses in Comporta. Maré is a concept for a family real estate agency on the Lisbon coast." },
   {
     path: "/buy",
-    title: "Homes for sale in Lisbon, Cascais and Comporta | Maré",
+    title: "Homes for sale in Lisbon, Cascais and Comporta",
     description: "Browse apartments, townhouses and villas in Lisbon, Cascais, Comporta and Sintra. Filter by area, type, budget and bedrooms, then book a viewing.",
     jsonLd: [{ "@context": context, "@type": "ItemList", itemListElement: homes.map((home, index) => ({ "@type": "ListItem", position: index + 1, name: home.title })) }],
   },
-  ...homes.map((home) => ({ path: `/buy/${home.slug}`, title: `${homeTitles[home.slug]} | Maré`, description: homeDescriptions[home.slug] })),
-  { path: "/neighbourhoods", title: "Where to live near Lisbon: four areas compared | Maré", description: "Lisbon, Cascais, Comporta and Sintra side by side: average prices, travel times and who each place suits, with homes on show in every area." },
-  { path: "/neighbourhoods/lisbon", title: "Living in Lisbon: districts and homes | Maré", description: "Buying a home in Lisbon: Alfama, Chiado, Príncipe Real and Estrela compared, with notes on hills, lifts, schools and what winter feels like." },
-  { path: "/neighbourhoods/cascais", title: "Living in Cascais: homes, schools and beaches | Maré", description: "Buying a home in Cascais: the train, the sailing, international schools and the best streets, from the old town to Birre and Quinta da Marinha." },
-  { path: "/neighbourhoods/comporta", title: "Living in Comporta: dune houses and villages | Maré", description: "Buying a home in Comporta: villages, building limits, ferries and seasons, with dune houses and cottages in Carvalhal, Pego and Brejos." },
-  { path: "/neighbourhoods/sintra", title: "Living in Sintra: quintas, vines and hills | Maré", description: "Buying a home in Sintra: old quintas, misty slopes and sunny valleys, with advice on climate, land registry checks and the way into Lisbon." },
-  { path: "/new-developments", title: "New developments in Lisbon and Cascais | Maré", description: "Three new projects in Birre, Estrela and Carvalhal with sizes, prices and handover dates, and a plain guide to buying a home off plan." },
-  { path: "/sell", title: "Sell your home in Lisbon or Cascais | Maré", description: "Request a free valuation, see how we sell a home week by week and find out which six documents to collect before the first buyer visits." },
+  ...homes.map((home) => ({ path: `/buy/${home.slug}`, title: homeTitles[home.slug], description: homeDescriptions[home.slug] })),
+  { path: "/neighbourhoods", title: "Where to live near Lisbon: four areas compared", description: "Lisbon, Cascais, Comporta and Sintra side by side: average prices, travel times and who each place suits, with homes on show in every area." },
+  { path: "/neighbourhoods/lisbon", title: "Living in Lisbon: districts and homes", description: "Buying a home in Lisbon: Alfama, Chiado, Príncipe Real and Estrela compared, with notes on hills, lifts, schools and what winter feels like." },
+  { path: "/neighbourhoods/cascais", title: "Living in Cascais: homes, schools and beaches", description: "Buying a home in Cascais: the train, the sailing, international schools and the best streets, from the old town to Birre and Quinta da Marinha." },
+  { path: "/neighbourhoods/comporta", title: "Living in Comporta: dune houses and villages", description: "Buying a home in Comporta: villages, building limits, ferries and seasons, with dune houses and cottages in Carvalhal, Pego and Brejos." },
+  { path: "/neighbourhoods/sintra", title: "Living in Sintra: quintas, vines and hills", description: "Buying a home in Sintra: old quintas, misty slopes and sunny valleys, with advice on climate, land registry checks and the way into Lisbon." },
+  { path: "/new-developments", title: "New developments in Lisbon and Cascais", description: "Three new projects in Birre, Estrela and Carvalhal with sizes, prices and handover dates, and a plain guide to buying a home off plan." },
+  { path: "/sell", title: "Sell your home in Lisbon or Cascais", description: "Request a free valuation, see how we sell a home week by week and find out which six documents to collect before the first buyer visits." },
   {
     path: "/buying-guide",
-    title: "Buying property in Portugal: guide and costs | Maré",
+    title: "Buying property in Portugal: guide and costs",
     description: "NIF, CPCV, IMT and escritura explained in plain English, with a tax estimator based on the 2026 tables and links to the official sources.",
     jsonLd: [{ "@context": context, "@type": "FAQPage", mainEntity: guideFaqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) }],
   },
-  { path: "/advisors", title: "Real estate advisors in Lisbon and Cascais | Maré", description: "Meet Inês, Rui and Camila, the three advisors who look after buyers in Lisbon, Cascais and Comporta in Portuguese, English and more." },
-  { path: "/advisors/ines-carvalho", title: "Inês Carvalho, property advisor in Lisbon | Maré", description: "Inês Carvalho founded the agency in 1998 and helps buyers of palacetes, tiled flats and Sintra quintas in Portuguese, English and French." },
-  { path: "/advisors/rui-monteiro", title: "Rui Monteiro, property advisor in Cascais | Maré", description: "Rui Monteiro helps families move to Cascais, often by live video from abroad. He speaks Portuguese, English and Dutch and films the boiler." },
-  { path: "/advisors/camila-rocha", title: "Camila Rocha, property advisor in Comporta | Maré", description: "Camila Rocha is a landscape architect by training and looks after dune houses, plots and cottages from Tróia to Melides in three languages." },
-  { path: "/journal", title: "Journal: buying property in Portugal | Maré", description: "Market notes, tax changes, renovation advice and practical guides for people buying a home in Lisbon, Cascais or Comporta, by our advisors." },
+  { path: "/advisors", title: "Real estate advisors in Lisbon and Cascais", description: "Meet Inês, Rui and Camila, the three advisors who look after buyers in Lisbon, Cascais and Comporta in Portuguese, English and more." },
+  { path: "/advisors/ines-carvalho", title: "Inês Carvalho, property advisor in Lisbon", description: "Inês Carvalho founded the agency in 1998 and helps buyers of palacetes, tiled flats and Sintra quintas in Portuguese, English and French." },
+  { path: "/advisors/rui-monteiro", title: "Rui Monteiro, property advisor in Cascais", description: "Rui Monteiro helps families move to Cascais, often by live video from abroad. He speaks Portuguese, English and Dutch and films the boiler." },
+  { path: "/advisors/camila-rocha", title: "Camila Rocha, property advisor in Comporta", description: "Camila Rocha is a landscape architect by training and looks after dune houses, plots and cottages from Tróia to Melides in three languages." },
+  { path: "/journal", title: "Journal: buying property in Portugal", description: "Market notes, tax changes, renovation advice and practical guides for people buying a home in Lisbon, Cascais or Comporta, by our advisors." },
   ...articles.map((article) => {
     const [title, description] = articleMeta[article.slug];
     return {
       path: `/journal/${article.slug}`,
-      title: `${title} | Maré`,
+      title: title,
       description,
       jsonLd: [{ "@context": context, "@type": "Article", headline: article.title, datePublished: article.date, articleSection: article.category, author: { "@type": "Organization", name: site.name } }],
     };
   }),
-  { path: "/about", title: "About Maré, a family agency in Lisbon since 1998", description: "Maré means tide. Read how a one-desk office on Rua das Flores became a small family agency for Lisbon, Cascais and Comporta, and how we work." },
-  { path: "/careers", title: "Real estate jobs in Lisbon and Cascais | Maré", description: "Three open roles in a small agency: buyer advisor in Cascais, photographer for Lisbon and Comporta, and client coordinator in the Lisbon office." },
-  { path: "/contact", title: "Contact our Lisbon property office | Maré", description: "Write to our advisors about buying, selling or new developments, or find the way to the office on Rua das Flores by metro, train or on foot." },
-  { path: "/book-a-viewing", title: "Book a property viewing in Lisbon | Maré", description: "Choose a home, a date and a time, then see it in person or on a live video tour. Viewings run from Monday to Saturday along the Lisbon coast." },
-  { path: "/privacy", title: "Privacy: no cookies, nothing stored | Maré", description: "This concept website sets no cookies and has no trackers. Its forms check your answers in the browser and never send or store what you type." },
-  { path: "/terms", title: "Terms of use for this concept website | Maré", description: "Maré is a design concept and not a real estate agency. Read how to treat the listings, prices, tax guide and appointments shown on this site." },
+  { path: "/about", title: "About us, a family agency in Lisbon since 1998", description: "Maré means tide. Read how a one-desk office on Rua das Flores became a small family agency for Lisbon, Cascais and Comporta, and how we work." },
+  { path: "/careers", title: "Real estate jobs in Lisbon and Cascais", description: "Three open roles in a small agency: buyer advisor in Cascais, photographer for Lisbon and Comporta, and client coordinator in the Lisbon office." },
+  { path: "/contact", title: "Contact our Lisbon property office", description: "Write to our advisors about buying, selling or new developments, or find the way to the office on Rua das Flores by metro, train or on foot." },
+  { path: "/book-a-viewing", title: "Book a property viewing in Lisbon", description: "Choose a home, a date and a time, then see it in person or on a live video tour. Viewings run from Monday to Saturday along the Lisbon coast." },
+  { path: "/privacy", title: "Privacy: no cookies, nothing stored", description: "This concept website sets no cookies and has no trackers. Its forms check your answers in the browser and never send or store what you type." },
+  { path: "/terms", title: "Terms of use for this concept website", description: "Maré is a design concept and not a real estate agency. Read how to treat the listings, prices, tax guide and appointments shown on this site." },
 ];
 
-export const notFound: PageMeta = {
+/** The browser tab always starts with the site name. */
+const named = (page: PageMeta): PageMeta => ({ ...page, title: `${site.name} | ${page.title}` });
+
+export const pages = topics.map(named);
+
+export const notFound = named({
   path: "/404",
-  title: "Page not found | Maré",
+  title: "Page not found",
   description: "This page does not exist or has moved.",
   noindex: true,
-};
+});
 
 export const metaFor = (pathname: string) => pages.find((page) => page.path === (pathname.replace(/\/+$/, "") || "/")) ?? notFound;
