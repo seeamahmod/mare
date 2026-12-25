@@ -11,7 +11,7 @@ export const AdvisorsPage = () => (
     <div className="wrap flex flex-col gap-20 pb-20 lg:gap-24 lg:pb-[120px]">
       {advisors.map((advisor, index) => (
         <article key={advisor.slug} className={`flex flex-col gap-8 lg:items-center lg:gap-24 ${index % 2 ? "lg:flex-row-reverse" : "lg:flex-row"}`}>
-          <Frame name={advisor.image} alt={advisor.alt} position={advisor.position} eager={index === 0} parallax={0.94} sizes="(min-width: 1024px) 480px, 100vw" className="arch h-[460px] shrink-0 sm:h-[560px] lg:w-[420px] desk:w-[480px]" />
+          <Frame name={advisor.image} alt={advisor.alt} position="50% 8%" eager={index === 0} parallax={0.94} sizes="(min-width: 1024px) 480px, 100vw" className="arch h-[460px] shrink-0 sm:h-[560px] lg:w-[420px] desk:w-[480px]" />
           <div className="flex max-w-[620px] flex-col items-start gap-6">
             <p className="font-display text-[clamp(1.75rem,1.3rem+1.8vw,2.5rem)] leading-[1.2] font-medium italic">“{advisor.quote}”</p>
             <div className="flex flex-col gap-1">

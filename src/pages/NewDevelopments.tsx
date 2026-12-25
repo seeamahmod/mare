@@ -62,7 +62,7 @@ export const NewDevelopmentsPage = () => (
             ))}
           </ol>
         </div>
-        <Frame name="architect-models" alt="Architect leaning over white models of small houses in a studio" sizes="(min-width: 1024px) 480px, 100vw" position="50% 30%" className="arch h-[420px] lg:h-[620px]" />
+        <Frame name="architect-models" alt="Architect leaning over white models of small houses in a studio" sizes="(min-width: 1024px) 480px, 100vw" position="50% 12%" className="arch h-[420px] lg:h-[620px]" />
       </div>
     </section>
   </>

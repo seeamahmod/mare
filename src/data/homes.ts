@@ -75,7 +75,7 @@ export const homes: Home[] = [
     photos: [
       { image: "pine-garden-villa", alt: "White modern villa with glass walls, a long pool and tall umbrella pines" },
       { image: "stone-living-room", alt: "Low sofas and a stone table in a glass-walled living room at sunset" },
-      { image: "stone-bath", alt: "Freestanding stone bath in a calm plaster bathroom" },
+      { image: "stone-bath", position: "50% 82%", alt: "Freestanding stone bath in a calm plaster bathroom" },
     ],
     summary: "Five en-suite bedrooms above an open ground floor that slides away on three sides, under pines older than the house.",
     story: [
@@ -138,7 +138,7 @@ export const homes: Home[] = [
     advisor: "ines-carvalho",
     photos: [
       { image: "chiado-living-room", alt: "Living room with a linen sofa, open balcony doors and a view of the bridge over the river", position: "50% 60%" },
-      { image: "french-window-salon", alt: "White salon with French windows, a curved sofa and a bright abstract painting" },
+      { image: "french-window-salon", position: "50% 68%", alt: "White salon with French windows, a curved sofa and a bright abstract painting" },
       { image: "white-kitchen", alt: "Compact white kitchen with wooden floors and a window at the end" },
     ],
     summary: "The whole top floor of a Pombaline building, with two balconies and a clear line of sight to the 25 de Abril bridge.",
@@ -170,7 +170,7 @@ export const homes: Home[] = [
     photos: [
       { image: "cascais-pool-sunset", alt: "Infinity pool on a stone terrace beside an olive tree at sunset over the sea", position: "50% 70%" },
       { image: "art-lounge", alt: "Lounge with cream chairs, a large abstract print and wooden bookshelves" },
-      { image: "pool-parasol", alt: "Pool terrace with a parasol and loungers facing low hills" },
+      { image: "pool-parasol", position: "50% 72%", alt: "Pool terrace with a parasol and loungers facing low hills" },
     ],
     summary: "A single-storey villa that hides from the road and opens completely to the west.",
     story: [
@@ -325,7 +325,7 @@ export const homes: Home[] = [
     photos: [
       { image: "concrete-dune-house", alt: "Low concrete and timber house on a sandy slope with dune plants" },
       { image: "olive-courtyard", alt: "Stone courtyard with an olive tree standing in a shallow pool" },
-      { image: "sunken-bath", alt: "Sunken round bath beside a glass wall with a sea view" },
+      { image: "sunken-bath", position: "50% 70%", alt: "Sunken round bath beside a glass wall with a sea view" },
     ],
     summary: "Board-marked concrete, cedar and one old olive tree, set just behind the first dune at Pego.",
     story: [
@@ -417,7 +417,7 @@ export const homes: Home[] = [
     advisor: "ines-carvalho",
     photos: [
       { image: "terracotta-cottage", alt: "Terracotta cottage with white window frames, a grey door and a chimney" },
-      { image: "plaster-sitting-room", alt: "Sitting corner with a rose armchair and footstool against raw plaster" },
+      { image: "plaster-sitting-room", position: "50% 72%", alt: "Sitting corner with a rose armchair and footstool against raw plaster" },
       { image: "plaster-stairs", alt: "Curved plaster staircase with a narrow arched window" },
     ],
     summary: "Three bedrooms in wine country, seven minutes from the beach at Praia das Maçãs.",

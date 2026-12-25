@@ -57,7 +57,7 @@ export const videoViewing: Article = {
   date: "2026-09-25",
   dateLabel: "25 September 2026",
   excerpt: "A twelve-point route for live video viewings, from the front door to the fuse box.",
-  photo: { image: "breakfast-terrace", alt: "Couple laughing over coffee and croissants on a terrace above the sea" },
+  photo: { image: "breakfast-terrace", position: "50% 6%", alt: "Couple laughing over coffee and croissants on a terrace above the sea" },
   author: "rui-monteiro",
   related: { label: "Book a video viewing", to: "/book-a-viewing?mode=video" },
   body: [

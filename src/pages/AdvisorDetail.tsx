@@ -20,7 +20,7 @@ export function AdvisorDetail() {
       <div className="wrap pt-6 lg:pt-8">
         <Crumbs trail={[{ label: "Advisors", to: "/advisors" }]} current={advisor.name} />
         <header className="mt-8 grid gap-10 pb-16 lg:mt-10 lg:grid-cols-[420px_1fr] lg:gap-20 lg:pb-[120px] desk:grid-cols-[500px_1fr] desk:gap-24">
-          <Frame name={advisor.image} alt={advisor.alt} position={advisor.position} priority sizes="(min-width: 1024px) 500px, 100vw" className="arch h-[460px] sm:h-[620px]" />
+          <Frame name={advisor.image} alt={advisor.alt} position="50% 8%" priority sizes="(min-width: 1024px) 500px, 100vw" className="arch h-[460px] sm:h-[620px]" />
           <div className="flex flex-col items-start gap-8 lg:pt-10">
             <div>
               <h1 className="display-1">{advisor.name}</h1>
