@@ -12,7 +12,9 @@ import { NotFound } from "./NotFound";
 export function ArticleDetail() {
   const article = findArticle(useParams().slug);
   if (!article) return <NotFound />;
-  const next = articles.filter((other) => other !== article).slice(0, 3);
+  // The three that follow in the journal, starting again at the top, so every article is linked from another one.
+  const at = articles.indexOf(article);
+  const next = [...articles, ...articles].slice(at + 1, at + 4);
 
   return (
     <>

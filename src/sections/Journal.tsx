@@ -1,9 +1,13 @@
 import { ArticleCard } from "../components/ArticleCard";
+import { RailArrows, RailList, useRail } from "../components/Rail";
 import { Eyebrow, TextLink } from "../components/ui";
 import { articles } from "../data/articles";
 
+/** Pairs of one wide and one narrow card, so every view repeats the first one. */
+const widths = ["lg:w-[calc(100%-364px)] desk:w-[calc(100%-408px)]", "lg:w-[340px] desk:w-[384px]"];
+
 export function Journal() {
-  const [lead, second] = articles;
+  const rail = useRail();
   return (
     <section data-section="08" className="section-b bg-white">
       <div className="wrap">
@@ -12,11 +16,19 @@ export function Journal() {
             <Eyebrow numeral="VI.">Journal</Eyebrow>
             <h2 className="display-1">Guides for buying property in Portugal</h2>
           </div>
-          <TextLink to="/journal">All articles</TextLink>
+          <div className="flex w-full items-center justify-between gap-8 lg:w-auto lg:items-end">
+            <RailArrows rail={rail} label="articles" className="max-lg:order-last" />
+            <TextLink to="/journal">All articles</TextLink>
+          </div>
         </div>
-        <div data-reveal="children" className="mt-10 grid gap-12 lg:mt-14 lg:grid-cols-[1fr_340px] lg:gap-6 desk:grid-cols-[1fr_384px]">
-          <ArticleCard article={lead} large />
-          <ArticleCard article={second} />
+        <div className="mt-10 lg:mt-14">
+          <RailList rail={rail} reveal>
+            {articles.map((article, index) => (
+              <li key={article.slug} className={`w-[86%] shrink-0 snap-start sm:w-[60%] ${widths[index % 2]}`}>
+                <ArticleCard article={article} large={index % 2 === 0} rail />
+              </li>
+            ))}
+          </RailList>
         </div>
       </div>
     </section>

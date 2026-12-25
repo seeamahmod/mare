@@ -1,6 +1,8 @@
+import { AdvisorStrip } from "../components/AdvisorStrip";
 import { Frame } from "../components/Img";
 import { PageHead } from "../components/PageHead";
 import { ButtonLink, TextLink } from "../components/ui";
+import { findAdvisor } from "../data/advisors";
 import { developments, offPlanSteps } from "../data/developments";
 
 export const NewDevelopmentsPage = () => (
@@ -41,7 +43,7 @@ export const NewDevelopmentsPage = () => (
               </tbody>
             </table>
             <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
-              <ButtonLink to={`/contact?topic=developments&about=${project.id}`}>Ask for the plans</ButtonLink>
+              <ButtonLink to={`/contact?topic=developments&about=${project.id}&advisor=${project.advisor}`}>Ask for the plans</ButtonLink>
               <TextLink to={`/neighbourhoods/${project.placeSlug}`}>About the area</TextLink>
             </div>
           </div>
@@ -61,6 +63,9 @@ export const NewDevelopmentsPage = () => (
               </li>
             ))}
           </ol>
+          <div className="mt-14 border-t-2 border-wine/20 pt-8">
+            <AdvisorStrip advisor={findAdvisor("filipa-xavier")!} label="Your advisor for new homes" />
+          </div>
         </div>
         <Frame name="architect-models" alt="Architect leaning over white models of small houses in a studio" sizes="(min-width: 1024px) 480px, 100vw" position="50% 12%" className="arch h-[420px] lg:h-[620px]" />
       </div>

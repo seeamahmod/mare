@@ -9,7 +9,7 @@ const columns = ["Average price", "To the city or airport", "Best for", "Homes o
 
 export const NeighbourhoodsPage = () => (
   <>
-    <PageHead title="Four places, four ways of living by the water" current="Neighbourhoods" intro="City, bay, dunes or hills. Start with how you want an ordinary week to feel, then look at houses." />
+    <PageHead title="Eight places, eight ways of living by the water" current="Neighbourhoods" intro="City, bay, surf, dunes or hills. Start with how you want an ordinary week to feel, then look at houses." />
     <section aria-label="Our areas" className="wrap">
       <ul className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
         {neighbourhoods.map((place, index) => (
@@ -49,7 +49,7 @@ export const NeighbourhoodsPage = () => (
                   {place.facts.map(([label, value]) => (
                     <td key={label} className="py-5 pr-6 font-medium">{value}</td>
                   ))}
-                  <td className="py-5">
+                  <td className="py-5 whitespace-nowrap">
                     <Link to={`/buy?location=${place.name}`} className="inline-block py-1 font-semibold text-wine underline underline-offset-4">
                       {homesIn(place.name).length} homes
                     </Link>

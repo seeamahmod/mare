@@ -1,8 +1,10 @@
 import { HomeCard } from "../components/HomeCard";
+import { RailArrows, RailList, useRail } from "../components/Rail";
 import { ButtonLink, Eyebrow } from "../components/ui";
 import { homes } from "../data/homes";
 
 export function FeaturedHomes() {
+  const rail = useRail();
   return (
     <section data-section="02" className="section-y bg-white">
       <div className="wrap">
@@ -11,17 +13,22 @@ export function FeaturedHomes() {
             <Eyebrow numeral="II.">Featured homes</Eyebrow>
             <h2 className="display-1">Homes for sale this month</h2>
           </div>
-          <ButtonLink to="/buy" variant="outline">
-            View all 312 homes
-          </ButtonLink>
+          <div className="flex flex-wrap items-center gap-2 lg:gap-6">
+            <RailArrows rail={rail} label="homes" className="max-lg:order-last" />
+            <ButtonLink to="/buy" variant="outline" className="max-sm:px-4">
+              View all 312 homes
+            </ButtonLink>
+          </div>
         </div>
-        <ul data-reveal="children" className="rail -mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 md:-mx-8 md:scroll-px-8 md:px-8 lg:mx-0 lg:mt-14 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0">
-          {homes.slice(0, 3).map((home) => (
-            <li key={home.slug} className="w-[82%] shrink-0 snap-start sm:w-[46%] lg:w-auto">
-              <HomeCard home={home} />
-            </li>
-          ))}
-        </ul>
+        <div className="mt-10 lg:mt-14">
+          <RailList rail={rail} reveal>
+            {homes.slice(0, 8).map((home) => (
+              <li key={home.slug} className="w-[82%] shrink-0 snap-start sm:w-[46%] lg:w-[calc((100%-48px)/3)]">
+                <HomeCard home={home} />
+              </li>
+            ))}
+          </RailList>
+        </div>
       </div>
     </section>
   );

@@ -13,9 +13,10 @@ export const ArticleMeta = ({ article }: { article: Article }) => (
   </p>
 );
 
-type Props = { article: Article; large?: boolean; level?: "h2" | "h3"; sizes?: string };
+/** In a rail every photo keeps one height, so the headings line up. */
+type Props = { article: Article; large?: boolean; rail?: boolean; level?: "h2" | "h3"; sizes?: string };
 
-export const ArticleCard = ({ article, large, level: Heading = "h3", sizes }: Props) => (
+export const ArticleCard = ({ article, large, rail, level: Heading = "h3", sizes }: Props) => (
   <article className="group relative flex flex-col gap-5">
     <Frame
       name={article.photo.image}
@@ -23,7 +24,7 @@ export const ArticleCard = ({ article, large, level: Heading = "h3", sizes }: Pr
       position={article.photo.position}
       sizes={sizes ?? (large ? "(min-width: 1366px) 920px, (min-width: 1024px) 65vw, 100vw" : "(min-width: 1024px) 700px, 160vw")}
       parallax={0.95}
-      className={large ? "h-[280px] sm:h-[440px]" : "h-[280px] lg:h-[440px]"}
+      className={large || rail ? "h-[280px] sm:h-[440px]" : "h-[280px] lg:h-[440px]"}
     />
     <ArticleMeta article={article} />
     <Heading className={large ? "title-lg max-w-[792px]" : "title-md"}>

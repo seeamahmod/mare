@@ -1,10 +1,12 @@
 import { useParams } from "react-router-dom";
+import { DevelopmentGrid } from "../components/DevelopmentGrid";
 import { HomeGrid } from "../components/HomeGrid";
 import { Frame } from "../components/Img";
 import { Crumbs } from "../components/PageHead";
 import { ButtonLink, FactRows, TextLink } from "../components/ui";
 import { findAdvisor } from "../data/advisors";
 import { articles } from "../data/articles";
+import { developments } from "../data/developments";
 import { homes } from "../data/homes";
 import { NotFound } from "./NotFound";
 
@@ -13,6 +15,7 @@ export function AdvisorDetail() {
   if (!advisor) return <NotFound />;
   const first = advisor.name.split(" ")[0];
   const own = homes.filter((home) => home.advisor === advisor.slug);
+  const projects = developments.filter((project) => project.advisor === advisor.slug);
   const written = articles.filter((article) => article.author === advisor.slug);
 
   return (
@@ -29,7 +32,7 @@ export function AdvisorDetail() {
             {advisor.bio.map((text) => (
               <p key={text} className="max-w-[600px] text-lead text-muted">{text}</p>
             ))}
-            <FactRows className="w-full max-w-[600px]" rows={[["Looks after", advisor.region], ["Speaks", advisor.languages], ["Homes on show", String(own.length)]]} />
+            <FactRows className="w-full max-w-[600px]" rows={[["Looks after", advisor.region], ["Speaks", advisor.languages], projects.length ? ["Projects on show", String(projects.length)] : ["Homes on show", String(own.length)]]} />
             <ButtonLink to={`/contact?topic=buying&advisor=${advisor.slug}`}>Write to {first}</ButtonLink>
           </div>
         </header>
@@ -55,10 +58,10 @@ export function AdvisorDetail() {
       <section aria-labelledby="own" className="section-y">
         <div className="wrap">
           <div className="mb-12 flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
-            <h2 id="own" className="display-2">Homes {first} can show you</h2>
-            <TextLink to={`/neighbourhoods/${advisor.regionSlug}`}>About the area</TextLink>
+            <h2 id="own" className="display-2">{projects.length ? "Projects" : "Homes"} {first} can show you</h2>
+            <TextLink to={advisor.regionPath}>{projects.length ? "All new developments" : "About the area"}</TextLink>
           </div>
-          <HomeGrid homes={own.slice(0, 3)} />
+          {projects.length ? <DevelopmentGrid projects={projects} /> : <HomeGrid homes={own.slice(0, 3)} />}
           {written.length > 0 && (
             <div className="mt-20 border-t-2 border-line pt-8">
               <h2 className="title-lg">Written by {first}</h2>

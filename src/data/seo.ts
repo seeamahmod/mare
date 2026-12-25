@@ -38,6 +38,14 @@ const homeDescriptions: Record<string, string> = {
   "quinta-with-lemon-pool-sintra": "Five-bedroom stone quinta near Sintra with a hectare of olives and lemons, a spring-fed pool and a dining room in the old greenhouse.",
   "terracotta-cottage-colares": "Three-bedroom terracotta cottage among the vines of Colares, Sintra, with lime plaster rooms and a kitchen garden near the beach.",
   "olive-estate-sintra": "Seven-suite walled estate in Várzea de Sintra with a private chapel, two gate cottages, a tennis court and an avenue of 62 olive trees.",
+  "blue-door-house-ericeira": "Two-bedroom lane house in the old town of Ericeira with lime plaster walls, a hall for wet surfboards and the fishing beach five minutes away.",
+  "cliff-terrace-flat-ericeira": "Three-bedroom flat above Praia do Sul in Ericeira with a sheltered 38 m² stone terrace and a balcony along every bedroom. Photos and facts.",
+  "white-house-santo-amaro": "Four-bedroom family house in Santo Amaro de Oeiras with a level garden, a double-height living room and the train eight minutes away on foot.",
+  "deep-balcony-apartment-paco-de-arcos": "Two-bedroom apartment in Paço de Arcos, Oeiras, with a 21 m² covered balcony, a shared pool, two garage spaces and a lift.",
+  "arched-villa-over-the-bay-sesimbra": "Four-suite villa above the bay of Sesimbra with a south-facing 14 m pool, shaded terraces and retaining walls surveyed in 2026.",
+  "sea-balcony-flat-sesimbra": "Two-bedroom first-floor flat in the old town of Sesimbra with a balcony facing the bay, a cellar and the fish market five minutes away.",
+  "earth-villa-melides": "Four-bedroom earth-coloured villa on 2.1 hectares in the hills of Melides, with a vaulted kitchen, guest wing, borehole and dry garden.",
+  "olive-farmhouse-melides": "Three-bedroom farmhouse near the Melides lagoon with old beams, a working bread oven, a stone patio and olive trees on a plot of 3,400 m².",
 };
 const homeTitles: Record<string, string> = {
   "restored-palacete-alfama": "Restored palacete in Alfama, Lisbon",
@@ -54,6 +62,14 @@ const homeTitles: Record<string, string> = {
   "quinta-with-lemon-pool-sintra": "Quinta with olive groves and pool, Sintra",
   "terracotta-cottage-colares": "Terracotta cottage in Colares, Sintra",
   "olive-estate-sintra": "Walled olive estate in Várzea de Sintra",
+  "blue-door-house-ericeira": "Blue-door house in Ericeira old town",
+  "cliff-terrace-flat-ericeira": "Sea terrace flat at Praia do Sul, Ericeira",
+  "white-house-santo-amaro": "Family house in Santo Amaro de Oeiras",
+  "deep-balcony-apartment-paco-de-arcos": "Balcony apartment in Paço de Arcos, Oeiras",
+  "arched-villa-over-the-bay-sesimbra": "Villa with pool above Sesimbra bay",
+  "sea-balcony-flat-sesimbra": "Sea balcony flat in Sesimbra old town",
+  "earth-villa-melides": "Earth villa with land in Melides",
+  "olive-farmhouse-melides": "Olive farmhouse near Melides lagoon",
 };
 const articleMeta: Record<string, [title: string, description: string]> = {
   "lisbon-property-prices-2027": ["Lisbon property prices in 2027 by district", "Alfama, Estrela and Príncipe Real compared by price per m² and days on the market, with five tips for buying in Lisbon in 2027. Illustrative figures."],
@@ -62,6 +78,8 @@ const articleMeta: Record<string, [title: string, description: string]> = {
   "what-the-cpcv-commits-you-to": ["CPCV in Portugal: what you really sign", "What the Portuguese promissory contract commits you to, how the deposit works and five clauses to read twice before you send any money."],
   "how-to-view-a-home-by-video": ["Video viewing of a home: a twelve-point route", "How to view a property by live video and trust what you see: a twelve-point route from the street to the fuse box, plus what video cannot show."],
   "cascais-or-comporta": ["Cascais or Comporta: where to buy a home", "Cascais or Comporta? A practical comparison of trains, schools, shops, building rules and beaches for anyone choosing between town and dunes."],
+  "how-to-read-an-energy-certificate": ["Portuguese energy certificate explained", "What the letters A+ to F mean on a Portuguese energy certificate, how long it lasts, what it leaves out and how to use its list of repairs."],
+  "mortgage-in-portugal-from-abroad": ["Mortgage in Portugal for buyers abroad", "How much Portuguese banks may lend to buyers who live abroad, the 80% and 90% ceilings, the 45% income limit and the papers to collect first."],
 };
 
 /** One entry per real URL. The build pre-renders each one and lists it in the sitemap. */
@@ -70,15 +88,19 @@ const topics: PageMeta[] = [
   {
     path: "/buy",
     title: "Homes for sale in Lisbon, Cascais and Comporta",
-    description: "Browse apartments, townhouses and villas in Lisbon, Cascais, Comporta and Sintra. Filter by area, type, budget and bedrooms, then book a viewing.",
+    description: "Browse apartments, townhouses and villas in eight places from Ericeira to Melides. Filter by area, type, budget and bedrooms, then book a viewing.",
     jsonLd: [{ "@context": context, "@type": "ItemList", itemListElement: homes.map((home, index) => ({ "@type": "ListItem", position: index + 1, name: home.title })) }],
   },
   ...homes.map((home) => ({ path: `/buy/${home.slug}`, title: homeTitles[home.slug], description: homeDescriptions[home.slug] })),
-  { path: "/neighbourhoods", title: "Where to live near Lisbon: four areas compared", description: "Lisbon, Cascais, Comporta and Sintra side by side: average prices, travel times and who each place suits, with homes on show in every area." },
+  { path: "/neighbourhoods", title: "Where to live near Lisbon: 8 areas compared", description: "From Ericeira to Melides, eight places near Lisbon side by side: average prices, travel times and who each one suits, with homes on show in all of them." },
   { path: "/neighbourhoods/lisbon", title: "Living in Lisbon: districts and homes", description: "Buying a home in Lisbon: Alfama, Chiado, Príncipe Real and Estrela compared, with notes on hills, lifts, schools and what winter feels like." },
   { path: "/neighbourhoods/cascais", title: "Living in Cascais: homes, schools and beaches", description: "Buying a home in Cascais: the train, the sailing, international schools and the best streets, from the old town to Birre and Quinta da Marinha." },
   { path: "/neighbourhoods/comporta", title: "Living in Comporta: dune houses and villages", description: "Buying a home in Comporta: villages, building limits, ferries and seasons, with dune houses and cottages in Carvalhal, Pego and Brejos." },
   { path: "/neighbourhoods/sintra", title: "Living in Sintra: quintas, vines and hills", description: "Buying a home in Sintra: old quintas, misty slopes and sunny valleys, with advice on climate, land registry checks and the way into Lisbon." },
+  { path: "/neighbourhoods/ericeira", title: "Living in Ericeira: surf, lanes and homes", description: "Buying a home in Ericeira: the old town, Praia do Sul, Foz do Lizandro and Ribamar compared, with notes on buses, waves, salt and wind." },
+  { path: "/neighbourhoods/oeiras", title: "Living in Oeiras: homes on the river line", description: "Buying a home in Oeiras: Santo Amaro, Paço de Arcos, Caxias and the centre, with trains to Lisbon, the seafront path and the school run." },
+  { path: "/neighbourhoods/sesimbra", title: "Living in Sesimbra: bay, castle and hills", description: "Buying a home in Sesimbra: the old town, Castelo, Meco and Azóia, with advice on slopes, sea views and the rules of the Arrábida park." },
+  { path: "/neighbourhoods/melides", title: "Living in Melides: land, lagoon and hills", description: "Buying a home in Melides: village houses, cork hills and the lagoon, with plain advice on boreholes, dirt roads, licences and distances." },
   { path: "/new-developments", title: "New developments in Lisbon and Cascais", description: "Three new projects in Birre, Estrela and Carvalhal with sizes, prices and handover dates, and a plain guide to buying a home off plan." },
   { path: "/sell", title: "Sell your home in Lisbon or Cascais", description: "Request a free valuation, see how we sell a home week by week and find out which six documents to collect before the first buyer visits." },
   {
@@ -87,10 +109,15 @@ const topics: PageMeta[] = [
     description: "NIF, CPCV, IMT and escritura explained in plain English, with a tax estimator based on the 2026 tables and links to the official sources.",
     jsonLd: [{ "@context": context, "@type": "FAQPage", mainEntity: guideFaqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) }],
   },
-  { path: "/advisors", title: "Real estate advisors in Lisbon and Cascais", description: "Meet Inês, Rui and Camila, the three advisors who look after buyers in Lisbon, Cascais and Comporta in Portuguese, English and more." },
+  { path: "/advisors", title: "Real estate advisors in Lisbon and Cascais", description: "Meet the eight advisors who look after buyers from Ericeira to Melides. Together they speak nine languages, and you keep the same one to the end." },
   { path: "/advisors/ines-carvalho", title: "Inês Carvalho, property advisor in Lisbon", description: "Inês Carvalho founded the agency in 1998 and helps buyers of palacetes, tiled flats and Sintra quintas in Portuguese, English and French." },
   { path: "/advisors/rui-monteiro", title: "Rui Monteiro, property advisor in Cascais", description: "Rui Monteiro helps families move to Cascais, often by live video from abroad. He speaks Portuguese, English and Dutch and films the boiler." },
   { path: "/advisors/camila-rocha", title: "Camila Rocha, property advisor in Comporta", description: "Camila Rocha is a landscape architect by training and looks after dune houses, plots and cottages from Tróia to Melides in three languages." },
+  { path: "/advisors/tomas-faria", title: "Tomás Faria, property advisor in Ericeira", description: "Tomás Faria studied building physics and looks after homes on the surf coast around Ericeira. He speaks Portuguese, English and German." },
+  { path: "/advisors/helena-prata", title: "Helena Prata, property advisor in Oeiras", description: "Helena Prata, a former geography teacher, helps families find homes along the river line in Oeiras in Portuguese, English and French." },
+  { path: "/advisors/marta-lourenco", title: "Marta Lourenço, advisor in Sesimbra", description: "Marta Lourenço grew up in Sesimbra and advises on hillside homes, sea views and plots near the Arrábida park. She also speaks Swedish." },
+  { path: "/advisors/duarte-sequeira", title: "Duarte Sequeira, advisor in Melides", description: "Duarte Sequeira looks after country houses, plots and ruins around Melides, from boreholes to boundaries. He also speaks Italian." },
+  { path: "/advisors/filipa-xavier", title: "Filipa Xavier, new developments advisor", description: "Filipa Xavier follows our new developments from licence to handover and explains stage payments in Portuguese, English and Mandarin." },
   { path: "/journal", title: "Journal: buying property in Portugal", description: "Market notes, tax changes, renovation advice and practical guides for people buying a home in Lisbon, Cascais or Comporta, by our advisors." },
   ...articles.map((article) => {
     const [title, description] = articleMeta[article.slug];

@@ -4,7 +4,7 @@ export const timeline = [
   { year: "2013", text: "A lawyer joins the team, after one contract too many was read by the wrong person. An architect follows a year later." },
   { year: "2017", text: "Camila moves to Carvalhal. We begin to sell in Comporta, slowly, and only where the building plans are clear." },
   { year: "2020", text: "Nobody can travel, so Rui films every home from the letterbox to the fuse box. We have never stopped." },
-  { year: "2026", text: "Three advisors, nine languages in the office and the same desk by the window." },
+  { year: "2026", text: "Eight advisors, nine languages in the office and the same desk by the window." },
 ];
 
 export const promises = [

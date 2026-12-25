@@ -52,7 +52,7 @@ export const AboutPage = () => (
           <h2 id="team" className="display-2">The people you will talk to</h2>
           <ButtonLink to="/careers" variant="outline">Work with us</ButtonLink>
         </div>
-        <ul className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {advisors.map((advisor) => (
             <li key={advisor.slug}>
               <AdvisorCard advisor={advisor} />

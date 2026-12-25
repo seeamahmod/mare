@@ -31,6 +31,9 @@ export function BuyPage() {
   const results = filterHomes(filters);
   const filtered = selects.some(({ key }) => key !== "sort" && filters[key] !== "any");
 
+  // The closing card widens to fill the gap at the end of the grid.
+  const tail = `${results.length % 2 ? "" : "sm:col-span-2"} ${results.length % 3 === 1 ? "lg:col-span-2" : "lg:col-span-1"}`;
+
   const change = (key: keyof HomeFilters, value: string) => {
     const next = { ...filters, [key]: value };
     const entries = Object.entries(next).filter(([name, choice]) => choice !== defaultFilters[name as keyof HomeFilters]);
@@ -64,10 +67,10 @@ export function BuyPage() {
           </div>
           {results.length > 0 ? (
             <HomeGrid homes={results} level="h2">
-              <li className="flex flex-col justify-between gap-10 bg-wine p-8 text-white sm:min-h-[420px] lg:p-10">
+              <li className={`flex flex-col justify-between gap-10 bg-wine p-8 text-white sm:min-h-[420px] lg:p-10 ${tail}`}>
                 <h2 className="display-2">Not here yet?</h2>
                 <div className="flex flex-col items-start gap-7">
-                  <p className="text-body text-rose">Many of our homes are never advertised. Tell us the street, the light and the budget, and we will look through the private list.</p>
+                  <p className="max-w-[520px] text-body text-rose">Many of our homes are never advertised. Tell us the street, the light and the budget, and we will look through the private list.</p>
                   <ButtonLink to="/contact?topic=buying" variant="light">
                     Ask an advisor
                   </ButtonLink>
