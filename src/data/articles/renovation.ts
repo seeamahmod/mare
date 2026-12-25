@@ -1,0 +1,32 @@
+import type { Article } from "./types";
+
+export const renovation: Article = {
+  slug: "restoring-a-pre-1950-townhouse",
+  title: "Restoring a pre-1950 townhouse without losing its tiles",
+  category: "Renovation",
+  minutes: 6,
+  date: "2026-11-27",
+  dateLabel: "27 November 2026",
+  excerpt: "What the city allows, typical costs per m² and the craftspeople we trust for azulejo work.",
+  photo: { image: "alfama-palacete", alt: "Salon with blue azulejo panels, stucco ceiling and parquet in a restored townhouse" },
+  author: "ines-carvalho",
+  related: { label: "Visit the restored palacete in Alfama", to: "/buy/restored-palacete-alfama" },
+  body: [
+    { kind: "p", text: "The tiles are usually the reason people buy the house, and often the first thing they damage. It happens on day one, when somebody opens a wall to look for a pipe. A good restoration starts more slowly, with a camera, a pencil and a lot of tapping." },
+    { kind: "h2", text: "What you are allowed to touch" },
+    { kind: "p", text: "Façade tiles are protected across Portugal. Since a change to the building law in 2017, work that removes azulejos from a façade needs a municipal licence, and the city can refuse it. The exception is when the council agrees, in writing, that the tiles have little or no heritage value." },
+    { kind: "p", text: "Inside the house you have more freedom, unless the building is listed or stands in a protected zone. Much of old Lisbon does. Ask your architect to check the municipal plan before you ask a builder for a price, because the answer changes both the budget and the calendar." },
+    { kind: "list", items: ["Photograph every tiled wall, straight on and in daylight", "Number the panels on a drawing before anything is moved", "Keep every loose fragment in a labelled box", "Tell the plumber and the electrician which walls are off limits"] },
+    { kind: "h2", text: "Repair in place, or lift and reset?" },
+    { kind: "p", text: "Tap the wall gently with a knuckle. A firm sound means the tile still holds. A hollow one means the mortar behind it has let go. If only a few tiles are hollow, a conservator can inject lime grout and leave the panel where it is, which is always the first choice." },
+    { kind: "p", text: "When damp or salt has reached the wall, the panel has to come off. Each tile is faced with tissue, cut free from behind, soaked to draw out the salt and then set again on lime mortar. It is slow work, and cement has no place in it. Cement is harder than the old clay, so the next time the wall moves, the tile breaks instead of the joint." },
+    { kind: "h2", text: "What it costs" },
+    { kind: "table", caption: "Illustrative ranges for this concept article, before VAT", head: ["Work", "Typical range"], rows: [["Light renovation, layout kept", "€900 to €1,300 per m²"], ["Full renovation with new services", "€1,600 to €2,400 per m²"], ["Tile repair in place", "€180 to €350 per m² of wall"], ["Lifting, cleaning and resetting panels", "€600 to €1,100 per m² of wall"]] },
+    { kind: "p", text: "Add a reserve of 15% for the things you find behind the plaster. In a house from before 1950, you will find something. We have met a sealed fireplace, a well under a kitchen and, once, a complete second staircase." },
+    { kind: "h2", text: "Choosing the right hands" },
+    { kind: "p", text: "Look for a conservator, not a tiler. Ask to see a panel they finished five years ago, and ask what mortar they used. A good one will talk about lime and salt for longer than you expected. For missing pieces, small workshops around Lisbon still paint replacements by hand. Ask them to date the back, so that nobody is fooled in a hundred years." },
+    { kind: "quote", text: "Clean less than you want to. A tile that looks new has lost the one thing you paid for.", by: "Advice from our in-house architect" },
+    { kind: "h2", text: "The order that saves the tiles" },
+    { kind: "p", text: "Roof first, then water, then walls. Stop the leaks before you touch the panels, let the wall dry for a season if you can, and bring the conservator in before the kitchen fitter. Tiles have waited two centuries. They can wait until spring." },
+  ],
+};
