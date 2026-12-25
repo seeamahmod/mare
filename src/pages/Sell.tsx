@@ -11,7 +11,7 @@ export const SellPage = () => (
     <section className="bg-blush">
       <div className="wrap pt-6 lg:pt-8">
         <Crumbs trail={[]} current="Sell" />
-        <div className="grid gap-12 pt-10 pb-16 lg:grid-cols-[1fr_600px] lg:gap-16 lg:pt-14 lg:pb-[120px] desk:grid-cols-[1fr_644px] desk:gap-24">
+        <div className="grid gap-12 pt-10 pb-16 lg:grid-cols-[1fr_1.3fr] lg:gap-16 lg:pt-14 lg:pb-[120px] desk:grid-cols-[1fr_644px] desk:gap-24">
           <div className="flex flex-col gap-8">
             <h1 className="display-1">Sell your home with a price you can defend</h1>
             <p className="text-lead text-muted">Ask for a valuation and get a number with its reasons: what sold on your street, what did not, and what we would change before the first photo.</p>
@@ -54,7 +54,7 @@ export const SellPage = () => (
       </div>
     </section>
     <section aria-labelledby="questions" className="section-y">
-      <div className="wrap grid gap-12 lg:grid-cols-[1fr_760px] lg:gap-20">
+      <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.6fr] desk:grid-cols-[1fr_760px] lg:gap-20">
         <div className="flex flex-col gap-8">
           <h2 id="questions" className="display-2">Sellers ask us</h2>
           <FactRows rows={[["Average time to an offer", "18 days"], ["Homes sold since 1998", "€412m"]]} />

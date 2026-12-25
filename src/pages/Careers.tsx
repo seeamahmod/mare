@@ -10,7 +10,7 @@ export function CareersPage() {
     <>
       <PageHead title="Work somewhere that reads the small print" current="Careers" intro="Three open roles in a small team. We hire for patience and good questions, and teach the rest." />
       <section aria-labelledby="roles" className="wrap pb-20 lg:pb-[120px]">
-        <h2 id="roles" className="sr-only">Open roles</h2>
+        <h2 id="roles" className="display-2 mb-10">Open roles</h2>
         {roles.map((item) => (
           <article key={item.id} className="grid gap-6 border-t-2 border-wine py-10 lg:grid-cols-[340px_1fr_auto] lg:gap-14 lg:py-14">
             <div>
@@ -43,7 +43,7 @@ export function CareersPage() {
         </div>
       </section>
       <section id="apply" aria-labelledby="apply-title" className="section-y scroll-mt-10">
-        <div className="wrap grid gap-12 lg:grid-cols-[1fr_600px] lg:gap-24">
+        <div className="wrap grid gap-12 lg:grid-cols-2 lg:gap-16 desk:grid-cols-[1fr_600px] desk:gap-24">
           <div className="flex flex-col gap-8">
             <h2 id="apply-title" className="display-2">Write to us</h2>
             <p className="max-w-[460px] text-lead text-muted">No CV upload and no cover letter in three paragraphs. A few lines are enough to know if we should have a coffee.</p>

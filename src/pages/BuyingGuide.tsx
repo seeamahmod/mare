@@ -83,7 +83,7 @@ export const BuyingGuidePage = () => (
     </section>
 
     <section id="faq" aria-labelledby="faq-title" className="section-y scroll-mt-10">
-      <div className="wrap grid gap-12 lg:grid-cols-[1fr_760px] lg:gap-20">
+      <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.6fr] desk:grid-cols-[1fr_760px] lg:gap-20">
         <div className="flex flex-col items-start gap-8">
           <h2 id="faq-title" className="display-2">Questions from the first phone call</h2>
           <ButtonLink to="/contact?topic=buying" variant="outline">Ask your own</ButtonLink>

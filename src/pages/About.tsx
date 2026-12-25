@@ -20,7 +20,7 @@ export const AboutPage = () => (
     </header>
     <section aria-labelledby="story" className="section-y relative bg-blush">
       <Waterline />
-      <div className="wrap grid gap-12 lg:grid-cols-[1fr_760px] lg:gap-20">
+      <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.6fr] desk:grid-cols-[1fr_760px] lg:gap-20">
         <h2 id="story" className="display-2 lg:sticky lg:top-28 lg:self-start">Twenty-seven years, briefly</h2>
         <ol>
           {timeline.map((item) => (

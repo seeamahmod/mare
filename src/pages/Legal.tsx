@@ -9,7 +9,7 @@ export const LegalPage = ({ page }: { page: LegalPageData }) => (
       <p className="text-lead text-muted">{page.intro}</p>
     </header>
     {page.sections.map((section) => (
-      <section key={section.heading} className="grid gap-4 border-b-2 border-line py-10 lg:grid-cols-[1fr_760px]">
+      <section key={section.heading} className="grid gap-4 border-b-2 border-line py-10 lg:grid-cols-[1fr_1.6fr] desk:grid-cols-[1fr_760px]">
         <h2 className="title-md">{section.heading}</h2>
         {section.paragraphs.map((text) => (
           <p key={text} className="text-body text-muted lg:col-start-2">{text}</p>

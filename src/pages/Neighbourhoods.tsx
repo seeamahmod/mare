@@ -50,7 +50,7 @@ export const NeighbourhoodsPage = () => (
                     <td key={label} className="py-5 pr-6 font-medium">{value}</td>
                   ))}
                   <td className="py-5">
-                    <Link to={`/buy?location=${place.name}`} className="font-semibold text-wine underline underline-offset-4">
+                    <Link to={`/buy?location=${place.name}`} className="inline-block py-1 font-semibold text-wine underline underline-offset-4">
                       {homesIn(place.name).length} homes
                     </Link>
                   </td>
